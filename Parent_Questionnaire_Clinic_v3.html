@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Parent Intake & Behavioral Questionnaire (Clinic) – Consolidated v3</title>
+<style>
+  :root{
+    --bg:#ffffff; --panel:#f8fafc; --ink:#0f172a; --muted:#475569; --ring:#e2e8f0;
+    --brand:#2563eb; --ok:#16a34a; --warn:#d97706; --alert:#dc2626;
+    --radius:14px; --shadow:0 10px 24px rgba(2,6,23,.08);
+  }
+  *{box-sizing:border-box}
+  body{font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Inter,Roboto,Arial;
+       background:var(--panel); color:var(--ink); margin:0}
+  .wrap{max-width:1100px; margin:24px auto; padding:0 16px}
+  .card{background:var(--bg); border:1px solid var(--ring); border-radius:var(--radius); box-shadow:var(--shadow); padding:22px}
+  h1{margin:0 0 6px; font-size:24px}
+  h2{margin:22px 0 8px; font-size:18px}
+  h3{margin:16px 0 8px; font-size:16px}
+  .sub{margin:0 0 14px; color:var(--muted)}
+  .grid{display:grid; grid-template-columns:repeat(12,1fr); gap:12px}
+  .field{display:flex; flex-direction:column; gap:6px}
+  .field input,.field select,.field textarea{border:1px solid var(--ring); border-radius:12px; padding:10px 12px; font-size:14px; background:#fff}
+  .field label{font-size:12px; color:var(--muted)}
+  .btn{border:1px solid var(--ring); background:#fff; border-radius:12px; padding:10px 14px; font-weight:700; cursor:pointer}
+  .btn.primary{background:var(--brand); color:#fff; border-color:var(--brand)}
+  .btnbar{display:flex; gap:10px; flex-wrap:wrap; margin:14px 0}
+  nav{display:flex; gap:8px; flex-wrap:wrap; margin:8px 0 14px}
+  nav a{border:1px solid var(--ring); background:#fff; border-radius:999px; padding:6px 10px; font-size:12px; text-decoration:none; color:var(--ink)}
+  .badge{display:inline-block; font-weight:700; padding:4px 10px; border-radius:999px; border:1px solid var(--ring); background:#fff}
+  table{border-collapse:collapse; width:100%}
+  thead th{position:sticky; top:0; background:#f1f5f9; border-bottom:1px solid var(--ring); text-align:left; font-size:13px; padding:10px 12px}
+  tbody td{border-bottom:1px solid var(--ring); font-size:13px; padding:10px 12px; vertical-align:top}
+  tbody tr:nth-child(odd){background:#fafafa}
+  .center{text-align:center}
+  .note{font-size:12px; color:var(--muted)}
+  .pill{display:inline-flex; gap:8px; align-items:center; border:1px solid var(--ring); border-radius:999px; padding:6px 10px; background:#fff; font-size:12px}
+  .section{scroll-margin-top:80px}
+  @media (max-width:760px){ .grid{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>Parent Intake & Behavioral Questionnaire (Clinic) – Consolidated v3</h1>
+    <p class="sub">Clinic-oriented, merged from your uploads; now includes <b>Family Medical & Psychiatric History</b>. School items remain optional.</p>
+
+    <nav>
+      <a href="#ids">Identifiers</a>
+      <a href="#care">Caregivers & Custody</a>
+      <a href="#ins">Insurance</a>
+      <a href="#contact">Contacts & Household</a>
+      <a href="#concerns">Concerns & Priorities</a>
+      <a href="#strengths">Strengths & Preferences</a>
+      <a href="#medical">Medical & Development</a>
+      <a href="#familyhx">Family Medical & Psychiatric History</a>
+      <a href="#prenatal">Prenatal & Delivery</a>
+      <a href="#milestones">Developmental Milestones</a>
+      <a href="#meds">Medications</a>
+      <a href="#history">Medical History & Allergies</a>
+      <a href="#services">Services & Treatment History</a>
+      <a href="#behavior">Behavior Profile</a>
+      <a href="#attend">Attending & Auditory Processing</a>
+      <a href="#interests">Interests & Preferences (Ranked)</a>
+      <a href="#stereotypy">Stereotypy / Perseveration / Transitions</a>
+      <a href="#triggers">Antecedents / Triggers</a>
+      <a href="#conseq">Consequences & Reinforcement</a>
+      <a href="#daily">Daily Routines</a>
+      <a href="#sleep">Sleep, Eating & Elimination</a>
+      <a href="#sensory">Sensory</a>
+      <a href="#selfcare">Self-Care & Safety</a>
+      <a href="#comm">Communication & Imitation</a>
+      <a href="#school">School (optional)</a>
+      <a href="#pickup">Authorized Pick-Up</a>
+      <a href="#ack">Clinic Acknowledgments & Consents</a>
+      <a href="#goals">Goals</a>
+    </nav>
+
+    <div class="btnbar">
+      <button class="btn" id="resetTop">Reset</button>
+      <button class="btn" id="csvTop">Export CSV</button>
+      <button class="btn" id="jsonTop">Export JSON</button>
+      <button class="btn primary" id="printTop">Print / Save PDF</button>
+      <span class="badge">Date: 2025-09-07</span>
+    </div>
+
+    <!-- Identifiers -->
+    <div id="ids" class="section"></div>
+    <h2>Identifiers</h2>
+    <div class="grid">
+      <div class="field" style="grid-column: span 4"><label>Child/Client</label><input data-name="id.child"></div>
+      <div class="field" style="grid-column: span 3"><label>Date of Birth</label><input type="date" data-name="id.dob"></div>
+      <div class="field" style="grid-column: span 2"><label>Age (years)</label><input type="number" min="0" step="1" data-name="id.age_years"></div>
+      <div class="field" style="grid-column: span 3"><label>Nickname / Preferred name</label><input data-name="id.nickname"></div>
+      <div class="field" style="grid-column: span 4"><label>Address</label><input data-name="id.address"></div>
+      <div class="field" style="grid-column: span 2"><label>City</label><input data-name="id.city"></div>
+      <div class="field" style="grid-column: span 2"><label>State</label><input data-name="id.state"></div>
+      <div class="field" style="grid-column: span 2"><label>ZIP</label><input data-name="id.zip"></div>
+      <div class="field" style="grid-column: span 2"><label>Home Phone</label><input data-name="id.home_phone"></div>
+      <div class="field" style="grid-column: span 3"><label>Parent 1 Cell</label><input data-name="id.cell_mom"></div>
+      <div class="field" style="grid-column: span 3"><label>Parent 2 Cell</label><input data-name="id.cell_dad"></div>
+      <div class="field" style="grid-column: span 4"><label>Primary Care / Referring Provider</label><input data-name="id.pcp"></div>
+      <div class="field" style="grid-column: span 4"><label>Preferred language / interpreter needed?</label><input data-name="id.language"></div>
+      <div class="field" style="grid-column: span 4"><label>Primary Diagnosis / Other Diagnoses</label><input data-name="id.diagnoses"></div>
+    </div>
+
+    <!-- Caregivers & Custody -->
+    <div id="care" class="section"></div>
+    <h2>Caregivers & Custody</h2>
+    <div class="grid">
+      <div class="field" style="grid-column: span 6"><label>Parent/Guardian 1 (name, relationship, DOB, email, occupation, employer; if military, rank)</label><input data-name="care.p1"></div>
+      <div class="field" style="grid-column: span 6"><label>Parent/Guardian 2 (name, relationship, DOB, email, occupation, employer; if military, rank)</label><input data-name="care.p2"></div>
+      <div class="field" style="grid-column: span 4"><label>Marital status</label>
+        <select data-name="care.marital">
+          <option></option><option>Married</option><option>Remarried</option><option>Divorced</option><option>Separated</option><option>Widowed</option><option>Single</option><option>Cohabitants</option>
+        </select>
+      </div>
+      <div class="field" style="grid-column: span 4"><label>Physical custody (Full/Joint/Other)</label><input data-name="care.physical_custody"></div>
+      <div class="field" style="grid-column: span 4"><label>Legal custody (Full/Joint/Other)</label><input data-name="care.legal_custody"></div>
+      <div class="field" style="grid-column: span 12"><label>Upload custody agreement (if applicable)</label><input data-name="care.custody_docs" placeholder="Describe attachment / file name"></div>
+      <div class="field" style="grid-column: span 12"><label>Emergency contact (name, relationship, phone)</label><input data-name="care.emergency"></div>
+    </div>
+
+    <!-- Insurance -->
+    <div id="ins" class="section"></div>
+    <h2>Insurance</h2>
+    <div class="grid">
+      <div class="field" style="grid-column: span 4"><label>Primary insurance</label><input data-name="ins.primary" placeholder="Plan / ID / Group"></div>
+      <div class="field" style="grid-column: span 4"><label>Subscriber</label><input data-name="ins.subscriber" placeholder="Name / DOB / Employer / Phone"></div>
+      <div class="field" style="grid-column: span 4"><label>Secondary insurance</label><input data-name="ins.secondary" placeholder="Plan / ID / Group / Phone"></div>
+    </div>
+
+    <!-- Contacts & Household -->
+    <div id="contact" class="section"></div>
+    <h2>Contacts & Household</h2>
+    <div class="grid">
+      <div class="field" style="grid-column: span 6"><label>Referred by</label><input data-name="house.referral"></div>
+      <div class="field" style="grid-column: span 6"><label>Other important people (not in home)</label><input data-name="house.significant_others"></div>
+    </div>
+    <h3>Siblings / Household Members</h3>
+    <div style="border:1px solid var(--ring); border-radius:12px; overflow:auto; background:#fff">
+      <table>
+        <thead><tr><th>Name</th><th>Relationship</th><th>Age</th><th>Grade</th><th class="center">Lives in Home?</th><th>School</th></tr></thead>
+        <tbody>
+          <tr><td><input data-name="sib.row1.name"></td><td><input data-name="sib.row1.rel"></td><td><input data-name="sib.row1.age"></td><td><input data-name="sib.row1.grade"></td><td class="center"><input type="checkbox" data-name="sib.row1.inhome"></td><td><input data-name="sib.row1.school"></td></tr>
+          <tr><td><input data-name="sib.row2.name"></td><td><input data-name="sib.row2.rel"></td><td><input data-name="sib.row2.age"></td><td><input data-name="sib.row2.grade"></td><td class="center"><input type="checkbox" data-name="sib.row2.inhome"></td><td><input data-name="sib.row2.school"></td></tr>
+          <tr><td><input data-name="sib.row3.name"></td><td><input data-name="sib.row3.rel"></td><td><input data-name="sib.row3.age"></td><td><input data-name="sib.row3.grade"></td><td class="center"><input type="checkbox" data-name="sib.row3.inhome"></td><td><input data-name="sib.row3.school"></td></tr>
+          <tr><td><input data-name="sib.row4.name"></td><td><input data-name="sib.row4.rel"></td><td><input data-name="sib.row4.age"></td><td><input data-name="sib.row4.grade"></td><td class="center"><input type="checkbox" data-name="sib.row4.inhome"></td><td><input data-name="sib.row4.school"></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Concerns & Priorities -->
+    <div id="concerns" class="section"></div>
+    <h2>Concerns & Priorities</h2>
+    <div class="grid">
+      <div class="field" style="grid-column: span 12"><label>Main concerns & services you are seeking</label><textarea rows="3" data-name="concerns.services"></textarea></div>
+      <div class="field" style="grid-column: span 12"><label>Top concerns (behavioral, social, emotional). Rank by priority.</label><textarea rows="3" data-name="concerns.list"></textarea></div>
+      <div class="field" style="grid-column: span 6"><label>When did the concern(s) first appear?</label><input data-name="concerns.onset"></div>
+      <div class="field" style="grid-column: span 6"><label>Settings most impacted (home, community, clinic sessions, other)</label><input data-name="concerns.settings"></div>
+      <div class="field" style="grid-column: span 12"><label>Immediate help needed from clinic</label><textarea rows="2" data-name="concerns.immediate"></textarea></div>
+    </div>
+
+    <!-- Strengths & Preferences -->
+    <div id="strengths" class="section"></div>
+    <h2>Strengths & Preferences</h2>
+    <div class="grid">
+      <div class="field" style="grid-column: span 12"><label>Child strengths, abilities, accomplishments</label><textarea rows="2" data-name="strengths.summary"></textarea></div>
+      <div class="field" style="grid-column: span 12"><label>Preferred items/activities (edible & non-edible)</label><textarea rows="2" data-name="strengths.preferences"></textarea></div>
+    </div>
+
+    <!-- Medical & Development -->
+    <div id="medical" class="section"></div>
+    <h2>Medical & Development</h2>
+    <div class="grid">
+      <div class="field" style="grid-column: span 12"><label>Medical/physical conditions & allergies relevant to treatment</label><textarea rows="2" data-name="med.medical"></textarea></div>
+      <div class="field" style="grid-column: span 12"><label>Developmental history concerns (gross/fine motor, language, coordination)</label><textarea rows="2" data-name="med.developmental"></textarea></div>
+      <div class="field" style="grid-column: span 12"><label>Communication skills (speech, PECS, signs, AAC, etc.)</label><textarea rows="2" data-name="med.communication"></textarea></div>
+      <div class="field" style="grid-column: span 12"><label>Cultural/religious/ethnic/social beliefs to consider in care</label><textarea rows="2" data-name="med.cultural"></textarea></div>
+    </div>
+
+    <!-- Family Medical & Psychiatric History -->
+    <div id="familyhx" class="section"></div>
+    <h2>Family Medical & Psychiatric History</h2>
+    <div class="note">Please indicate any blood relatives (parents, siblings, grandparents, aunts/uncles, cousins) who have had the following conditions. Add details when known.</div>
+    <div style="border:1px solid var(--ring); border-radius:12px; overflow:auto; background:#fff; margin-top:6px">
+      <table>
+        <thead>
+          <tr>
+            <th>Condition</th>
+            <th class="center">Maternal relatives</th>
+            <th class="center">Paternal relatives</th>
+            <th class="center">Siblings</th>
+            <th>Details (who, dx age, treatment/response)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Autism Spectrum Disorder</td><td class="center"><input type="checkbox" data-name="fam.asd.maternal"></td><td class="center"><input type="checkbox" data-name="fam.asd.paternal"></td><td class="center"><input type="checkbox" data-name="fam.asd.sibs"></td><td><input data-name="fam.asd.details"></td></tr>
+          <tr><td>ADHD / Attention difficulties</td><td class="center"><input type="checkbox" data-name="fam.adhd.maternal"></td><td class="center"><input type="checkbox" data-name="fam.adhd.paternal"></td><td class="center"><input type="checkbox" data-name="fam.adhd.sibs"></td><td><input data-name="fam.adhd.details"></td></tr>
+          <tr><td>Learning disability / Intellectual disability</td><td class="center"><input type="checkbox" data-name="fam.ldid.maternal"></td><td class="center"><input type="checkbox" data-name="fam.ldid.paternal"></td><td class="center"><input type="checkbox" data-name="fam.ldid.sibs"></td><td><input data-name="fam.ldid.details"></td></tr>
+          <tr><td>Speech/language delay / Apraxia</td><td class="center"><input type="checkbox" data-name="fam.speech.maternal"></td><td class="center"><input type="checkbox" data-name="fam.speech.paternal"></td><td class="center"><input type="checkbox" data-name="fam.speech.sibs"></td><td><input data-name="fam.speech.details"></td></tr>
+          <tr><td>Anxiety disorders</td><td class="center"><input type="checkbox" data-name="fam.anx.maternal"></td><td class="center"><input type="checkbox" data-name="fam.anx.paternal"></td><td class="center"><input type="checkbox" data-name="fam.anx.sibs"></td><td><input data-name="fam.anx.details"></td></tr>
+          <tr><td>Depression / Mood disorders (incl. Bipolar)</td><td class="center"><input type="checkbox" data-name="fam.mood.maternal"></td><td class="center"><input type="checkbox" data-name="fam.mood.paternal"></td><td class="center"><input type="checkbox" data-name="fam.mood.sibs"></td><td><input data-name="fam.mood.details"></td></tr>
+          <tr><td>Obsessive-Compulsive Disorder (OCD)</td><td class="center"><input type="checkbox" data-name="fam.ocd.maternal"></td><td class="center"><input type="checkbox" data-name="fam.ocd.paternal"></td><td class="center"><input type="checkbox" data-name="fam.ocd.sibs"></td><td><input data-name="fam.ocd.details"></td></tr>
+          <tr><td>Tic disorders / Tourette syndrome</td><td class="center"><input type="checkbox" data-name="fam.tics.maternal"></td><td class="center"><input type="checkbox" data-name="fam.tics.paternal"></td><td class="center"><input type="checkbox" data-name="fam.tics.sibs"></td><td><input data-name="fam.tics.details"></td></tr>
+          <tr><td>Psychosis / Schizophrenia</td><td class="center"><input type="checkbox" data-name="fam.psychosis.maternal"></td><td class="center"><input type="checkbox" data-name="fam.psychosis.paternal"></td><td class="center"><input type="checkbox" data-name="fam.psychosis.sibs"></td><td><input data-name="fam.psychosis.details"></td></tr>
+          <tr><td>Seizures / Epilepsy</td><td class="center"><input type="checkbox" data-name="fam.seizure.maternal"></td><td class="center"><input type="checkbox" data-name="fam.seizure.paternal"></td><td class="center"><input type="checkbox" data-name="fam.seizure.sibs"></td><td><input data-name="fam.seizure.details"></td></tr>
+          <tr><td>Genetic syndromes (e.g., Fragile X, Down syndrome)</td><td class="center"><input type="checkbox" data-name="fam.genetic.maternal"></td><td class="center"><input type="checkbox" data-name="fam.genetic.paternal"></td><td class="center"><input type="checkbox" data-name="fam.genetic.sibs"></td><td><input data-name="fam.genetic.details"></td></tr>
+          <tr><td>Sleep disorders</td><td class="center"><input type="checkbox" data-name="fam.sleep.maternal"></td><td class="center"><input type="checkbox" data-name="fam.sleep.paternal"></td><td class="center"><input type="checkbox" data-name="fam.sleep.sibs"></td><td><input data-name="fam.sleep.details"></td></tr>
+          <tr><td>Gastrointestinal disorders (e.g., celiac, IBD)</td><td class="center"><input type="checkbox" data-name="fam.gi.maternal"></td><td class="center"><input type="checkbox" data-name="fam.gi.paternal"></td><td class="center"><input type="checkbox" data-name="fam.gi.sibs"></td><td><input data-name="fam.gi.details"></td></tr>
+          <tr><td>Autoimmune conditions</td><td class="center"><input type="checkbox" data-name="fam.autoimmune.maternal"></td><td class="center"><input type="checkbox" data-name="fam.autoimmune.paternal"></td><td class="center"><input type="checkbox" data-name="fam.autoimmune.sibs"></td><td><input data-name="fam.autoimmune.details"></td></tr>
+          <tr><td>Substance use disorders</td><td class="center"><input type="checkbox" data-name="fam.sud.maternal"></td><td class="center"><input type="checkbox" data-name="fam.sud.paternal"></td><td class="center"><input type="checkbox" data-name="fam.sud.sibs"></td><td><input data-name="fam.sud.details"></td></tr>
+          <tr><td>Suicide attempts / death by suicide</td><td class="center"><input type="checkbox" data-name="fam.suicide.maternal"></td><td class="center"><input type="checkbox" data-name="fam.suicide.paternal"></td><td class="center"><input type="checkbox" data-name="fam.suicide.sibs"></td><td><input data-name="fam.suicide.details"></td></tr>
+          <tr><td>Other significant conditions</td><td class="center"><input type="checkbox" data-name="fam.other.maternal"></td><td class="center"><input type="checkbox" data-name="fam.other.paternal"></td><td class="center"><input type="checkbox" data-name="fam.other.sibs"></td><td><input data-name="fam.other.details" placeholder="Describe"></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Specific Family Members</h3>
+    <div class="note">Add details for key relatives with notable history.</div>
+    <div style="border:1px solid var(--ring); border-radius:12px; overflow:auto; background:#fff">
+      <table>
+        <thead><tr><th>Name</th><th>Relationship</th><th>Medical/Psych Diagnosis</th><th>Age of Onset</th><th>Treatment/Response</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td><input data-name="famdet.row1.name"></td><td><input data-name="famdet.row1.rel"></td><td><input data-name="famdet.row1.dx"></td><td><input data-name="famdet.row1.onset"></td><td><input data-name="famdet.row1.tx"></td><td><input data-name="famdet.row1.notes"></td></tr>
+          <tr><td><input data-name="famdet.row2.name"></td><td><input data-name="famdet.row2.rel"></td><td><input data-name="famdet.row2.dx"></td><td><input data-name="famdet.row2.onset"></td><td><input data-name="famdet.row2.tx"></td><td><input data-name="famdet.row2.notes"></td></tr>
+          <tr><td><input data-name="famdet.row3.name"></td><td><input data-name="famdet.row3.rel"></td><td><input data-name="famdet.row3.dx"></td><td><input data-name="famdet.row3.onset"></td><td><input data-name="famdet.row3.tx"></td><td><input data-name="famdet.row3.notes"></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid" style="margin-top:8px">
+      <div class="field" style="grid-column: span 6"><label>Psychiatric medications that helped family members (names / responses)</label><textarea rows="2" data-name="fam.meds.helpful"></textarea></div>
+      <div class="field" style="grid-column: span 6"><label>Psychiatric medications that caused adverse effects in family</label><textarea rows="2" data-name="fam.meds.adverse"></textarea></div>
+      <div class="field" style="grid-column: span 6"><label>Adoption / foster / guardianship (birth family history known?)</label><textarea rows="2" data-name="fam.adoption"></textarea></div>
+      <div class="field" style="grid-column: span 6"><label>Parental consanguinity known?</label>
+        <select data-name="fam.consanguinity"><option></option><option>No</option><option>Yes</option><option>Unknown</option></select>
+      </div>
+    </div>
+
+    <!-- Prenatal & Delivery -->
+    <div id="prenatal" class="section"></div>
+    <h2>Prenatal & Delivery</h2>
+    <div class="grid">
+      <div class="field" style="grid-column: span 6"><label>Pregnancy complications?</label><textarea rows="2" data-name="prenatal.preg_comp"></textarea></div>
+      <div class="field" style="grid-column: span 6"><label>Delivery complications?</label><textarea rows="2" data-name="prenatal.delivery_comp"></textarea></div>
+      <div class="field" style="grid-column: span 12"><label>Concerns at birth & treatments</label><textarea rows="2" data-name="prenatal.birth_concerns"></textarea></div>
+      <div class="field" style="grid-column: span 12"><label>Other prenatal/delivery information</label><textarea rows="2" data-name="prenatal.other"></textarea></div>
+    </div>
+
+    <!-- Developmental Milestones -->
+    <div id="milestones" class="section"></div>
+    <h2>Developmental Milestones (Age when first achieved)</h2>
+    <div class="grid">
+      <div class="field" style="grid-column: span 3"><label>Walked unassisted (mo)</label><input type="number" min="0" data-name="mile.walk"></div>
+      <div class="field" style="grid-column: span 3"><label>1st word intelligible (mo)</label><input type="number" min="0" data-name="mile.word1"></div>
+      <div class="field" style="grid-column: span 3"><label>2–3 word phrases (mo)</label><input type="number" min="0" data-name="mile.phrases"></div>
+      <div class="field" style="grid-column: span 3"><label>Uses sentences (mo)</label><input type="number" min="0" data-name="mile.sentences"></div>
+      <div class="field" style="grid-column: span 3"><label>Daytime toilet trained (mo)</label><input type="number" min="0" data-name="mile.toilet_day"></div>
+      <div class="field" style="grid-column: span 3"><label>Dry overnight 6+ mo (mo)</label><input type="number" min="0" data-name="mile.dry_night"></div>
+      <div class="field" style="grid-column: span 3"><label>Dressed self (mo)</label><input type="number" min="0" data-name="mile.dress"></div>
+    </div>
+
+    <!-- Medications -->
+    <div id="meds" class="section"></div>
+    <h2>Medications</h2>
+    <div style="border:1px solid var(--ring); border-radius:12px; overflow:auto; background:#fff">
+      <table>
+        <thead><tr><th>Medication</th><th>Dosage</th><th>When Given</th><th>Used For</th><th>Prescriber</th></tr></thead>
+        <tbody>
+          <tr><td><input data-name="meds.row1.name"></td><td><input data-name="meds.row1.dose"></td><td><input data-name="meds.row1.when"></td><td><input data-name="meds.row1.usefor"></td><td><input data-name="meds.row1.prescriber"></td></tr>
+          <tr><td><input data-name="meds.row2.name"></td><td><input data-name="meds.row2.dose"></td><td><input data-name="meds.row2.when"></td><td><input data-name="meds.row2.usefor"></td><td><input data-name="meds.row2.prescriber"></td></tr>
+          <tr><td><input data-name="meds.row3.name"></td><td><input data-name="meds.row3.dose"></td><td><input data-name="meds.row3.when"></td><td><input data-name="meds.row3.usefor"></td><td><input data-name="meds.row3.prescriber"></td></tr>
+          <tr><td><input data-name="meds.row4.name"></td><td><input data-name="meds.row4.dose"></td><td><input data-name="meds.row4.when"></td><td><input data-name="meds.row4.usefor"></td><td><input data-name="meds.row4.prescriber"></td></tr>
+          <tr><td><input data-name="meds.row5.name"></td><td><input data-name="meds.row5.dose"></td><td><input data-name="meds.row5.when"></td><td><input data-name="meds.row5.usefor"></td><td><input data-name="meds.row5.prescriber"></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Medical History & Allergies -->
+    <div id="history" class="section"></div>
+    <h2>Medical History & Allergies</h2>
+    <div class="grid">
+      <div class="field" style="grid-column: span 12"><label>Surgeries / serious illnesses / head injuries / hospitalizations</label><textarea rows="3" data-name="hist.surgeries"></textarea></div>
+      <div class="field" style="grid-column: span 12"><label>Other physicians (names, practice, phone/fax)</label><textarea rows="2" data-name="hist.other_physicians"></textarea></div>
+    </div>
+    <h3>Allergies & Dietary</h3>
+    <div style="border:1px solid var(--ring); border-radius:12px; overflow:auto; background:#fff">
+      <table>
+        <thead><tr><th>Allergy Type</th><th>Details</th></tr></thead>
+        <tbody>
+          <tr><td>Environmental</td><td><input data-name="allergy.environmental"></td></tr>
+          <tr><td>Food</td><td><input data-name="allergy.food"></td></tr>
+          <tr><td>Medication</td><td><input data-name="allergy.medication"></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid" style="margin-top:8px">
+      <div class="field" style="grid-column: span 6"><label>Special diet</label><input data-name="diet.special"></div>
+      <div class="field" style="grid-column: span 6"><label>Limited food selection</label><input data-name="diet.limited"></div>
+      <div class="field" style="grid-column: span 6"><label>Feeds self with utensils</label>
+        <select data-name="diet.utensils"><option></option><option>Yes</option><option>No</option></select>
+      </div>
+      <div class="field" style="grid-column: span 3"><label>Vision problems?</label>
+        <select data-name="hist.vision"><option></option><option>Yes</option><option>No</option></select>
+      </div>
+      <div class="field" style="grid-column: span 3"><label>Hearing problems?</label>
+        <select data-name="hist.hearing"><option></option><option>Yes</option><option>No</option></select>
+      </div>
+    </div>
+
+    <!-- Services & Treatment History -->
+    <div id="services" class="section"></div>
+    <h2>Services & Treatment History</h2>
+    <div class="grid">
+      <div class="field" style="grid-column: span 12"><label>Current and past services (ABA, ST, OT, PT, counseling), locations & minutes/week</label><textarea rows="3" data-name="svc.current"></textarea></div>
+      <div class="field" style="grid-column: span 12"><label>Prior evaluations (type, provider, date, results/recommendations)</label><textarea rows="3" data-name="svc.evals"></textarea></div>
+      <div class="field" style="grid-column: span 12"><label>Hospitalizations / inpatient / day treatment (behavioral/psychiatric), with dates & outcomes</label><textarea rows="2" data-name="svc.hospital"></textarea></div>
+    </div>
+
+    <!-- Behavior Profile -->
+    <div id="behavior" class="section"></div>
+    <h2>Behavior Profile</h2>
+    <div class="grid">
+      <div class="field" style="grid-column: span 12"><label>Describe up to three target behaviors (what it looks like; frequency/duration/intensity)</label><textarea rows="3" data-name="beh.targets"></textarea></div>
+      <div class="field" style="grid-column: span 6"><label>Where/when/how often at home/community/clinic</label><textarea rows="2" data-name="beh.contexts"></textarea></div>
+      <div class="field" style="grid-column: span 6"><label>Situations where behavior does not occur or is less prevalent</label><textarea rows="2" data-name="beh.low"></textarea></div>
+      <div class="field" style="grid-column: span 6"><label>What works to prevent or stop/redirect?</label><textarea rows="2" data-name="beh.prevent_stop"></textarea></div>
+      <div class="field" style="grid-column: span 6"><label>What consequences/punishments have been effective?</label><textarea rows="2" data-name="beh.consequence_effective"></textarea></div>
+      <div class="field" style="grid-column: span 12"><label>Rewards/reinforcers that are effective at home/community</label><textarea rows="2" data-name="beh.rewards"></textarea></div>
+    </div>
+
+    <!-- Attending & Auditory Processing -->
+    <div id="attend" class="section"></div>
+    <h2>Attending & Auditory Processing</h2>
+    <div class="grid">
+      <div class="field" style="grid-column: span 4"><label>Makes eye contact</label><select data-name="attend.eye"><option></option><option>Always</option><option>Sometimes</option><option>Rarely</option></select></div>
+      <div class="field" style="grid-column: span 4"><label>Responds when name is called</label><select data-name="attend.name"><option></option><option>Always</option><option>Sometimes</option><option>Rarely</option></select></div>
+      <div class="field" style="grid-column: span 4"><label>Answers with background noise/distraction</label><select data-name="attend.noise"><option></option><option>Always</option><option>Sometimes</option><option>Rarely</option></select></div>
+      <div class="field" style="grid-column: span 12"><label>Understands directions/questions? (notes)</label><textarea rows="2" data-name="auditory.understanding"></textarea></div>
+      <div class="field" style="grid-column: span 12"><label>Memory / plays independently (notes)</label><textarea rows="2" data-name="auditory.memory"></textarea></div>
+      <div class="field" style="grid-column: span 12"><label>Auditory processing comments</label><textarea rows="2" data-name="auditory.comments"></textarea></div>
+    </div>
+
+    <!-- Interests & Ranked Preferences -->
+    <div id="interests" class="section"></div>
+    <h2>Interests & Preferences (Rank 1–10)</h2>
+    <div class="grid">
+      <div class="field" style="grid-column: span 12"><label>Hobbies & interests</label><textarea rows="2" data-name="interests.hobbies"></textarea></div>
+      <div class="field" style="grid-column: span 12"><label>Unusual interests / obsessions</label><textarea rows="2" data-name="interests.unusual"></textarea></div>
+    </div>
+    <div style="border:1px solid var(--ring); border-radius:12px; overflow:auto; background:#fff">
+      <table>
+        <thead><tr><th class="center">Rank</th><th>Favorite items/foods/toys/games</th></tr></thead>
+        <tbody>
+          <tr><td class="center">1</td><td><input data-name="pref.rank1"></td></tr>
+          <tr><td class="center">2</td><td><input data-name="pref.rank2"></td></tr>
+          <tr><td class="center">3</td><td><input data-name="pref.rank3"></td></tr>
+          <tr><td class="center">4</td><td><input data-name="pref.rank4"></td></tr>
+          <tr><td class="center">5</td><td><input data-name="pref.rank5"></td></tr>
+          <tr><td class="center">6</td><td><input data-name="pref.rank6"></td></tr>
+          <tr><td class="center">7</td><td><input data-name="pref.rank7"></td></tr>
+          <tr><td class="center">8</td><td><input data-name="pref.rank8"></td></tr>
+          <tr><td class="center">9</td><td><input data-name="pref.rank9"></td></tr>
+          <tr><td class="center">10</td><td><input data-name="pref.rank10"></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Stereotypy / Perseveration / Transitions -->
+    <div id="stereotypy" class="section"></div>
+    <h2>Stereotypy / Perseveration / Transitions</h2>
+    <h3>Physical stereotypy</h3>
+    <div style="border:1px solid var(--ring); border-radius:12px; padding:10px; background:#fff">
+      <label><input type="checkbox" data-name="stereo.flap"> Hand/arm flapping</label>
+      <label><input type="checkbox" data-name="stereo.fingers"> Looking at fingers</label>
+      <label><input type="checkbox" data-name="stereo.sideeyes"> Side gaze</label>
+      <label><input type="checkbox" data-name="stereo.toewalk"> Toe walking</label>
+      <label><input type="checkbox" data-name="stereo.rock"> Rocking</label>
+    </div>
+    <h3>Verbal stereotypy</h3>
+    <div style="border:1px solid var(--ring); border-radius:12px; padding:10px; background:#fff">
+      <label><input type="checkbox" data-name="stereo.echolalia_immed"> Echolalia – immediate</label>
+      <label><input type="checkbox" data-name="stereo.echolalia_delayed"> Echolalia – delayed</label>
+      <label><input type="checkbox" data-name="stereo.selftalk"> Self-talk</label>
+      <label><input type="checkbox" data-name="stereo.humming"> Humming (inappropriate)</label>
+      <label><input type="checkbox" data-name="stereo.screech"> Screeching / yelling</label>
+    </div>
+    <h3>Perseveration</h3>
+    <div style="border:1px solid var(--ring); border-radius:12px; padding:10px; background:#fff">
+      <label><input type="checkbox" data-name="pers.topic"> Gets stuck on topics</label>
+      <label><input type="checkbox" data-name="pers.people"> Obsessive about specific people</label>
+      <label><input type="checkbox" data-name="pers.objects"> Obsessive about specific objects</label>
+    </div>
+    <h3>Transitions & routines</h3>
+    <div style="border:1px solid var(--ring); border-radius:12px; padding:10px; background:#fff">
+      <label><input type="checkbox" data-name="trans.sudden"> Trouble with sudden change</label>
+      <label><input type="checkbox" data-name="trans.warned"> Trouble with warned changes</label>
+    </div>
+    <h3>Fears</h3>
+    <div class="grid">
+      <div class="field" style="grid-column: span 12"><label>Specific objects/animals/places/people feared</label><textarea rows="2" data-name="fears.specific"></textarea></div>
+    </div>
+    <h3>Tantrums / Aggression / Self-Injury</h3>
+    <div class="grid">
+      <div class="field" style="grid-column: span 12"><label>Tantrums to address?</label><textarea rows="2" data-name="tantrum.description"></textarea></div>
+      <div class="field" style="grid-column: span 12"><label>Aggressive behaviors?</label><textarea rows="2" data-name="aggr.description"></textarea></div>
+      <div class="field" style="grid-column: span 12"><label>Self-injurious behaviors?</label><textarea rows="2" data-name="sib.description"></textarea></div>
+    </div>
+
+    <!-- Antecedents / Triggers -->
+    <div id="triggers" class="section"></div>
+    <h2>Antecedents / Triggers</h2>
+    <div class="grid">
+      <div class="field" style="grid-column: span 12"><label>Idiosyncratic set-offs / triggers (demands, interruptions, transitions, delays, denied access, being ignored, noises, lights, clothing, crowded/noisy settings, etc.)</label><textarea rows="2" data-name="ant.setoffs"></textarea></div>
+      <div class="field" style="grid-column: span 12"><label>Who is usually present when behavior occurs?</label><textarea rows="2" data-name="ant.who"></textarea></div>
+    </div>
+    <h3>Trigger checklist</h3>
+    <div style="border:1px solid var(--ring); border-radius:12px; padding:10px; background:#fff">
+      <div class="note">Mark all that apply (Yes/Sometimes).</div>
+      <table>
+        <thead><tr><th>Trigger</th><th class="center">Yes</th><th class="center">Sometimes</th></tr></thead>
+        <tbody>
+          <tr><td>When told "No" / denied access</td><td class="center"><input type="checkbox" data-name="ant.no_yes"></td><td class="center"><input type="checkbox" data-name="ant.no_some"></td></tr>
+          <tr><td>Attention not available / wants attention</td><td class="center"><input type="checkbox" data-name="ant.attn_yes"></td><td class="center"><input type="checkbox" data-name="ant.attn_some"></td></tr>
+          <tr><td>Avoid/escape non-preferred task</td><td class="center"><input type="checkbox" data-name="ant.escape_task_yes"></td><td class="center"><input type="checkbox" data-name="ant.escape_task_some"></td></tr>
+          <tr><td>Escape non-preferred activity</td><td class="center"><input type="checkbox" data-name="ant.escape_act_yes"></td><td class="center"><input type="checkbox" data-name="ant.escape_act_some"></td></tr>
+          <tr><td>For no obvious reason</td><td class="center"><input type="checkbox" data-name="ant.no_reason_yes"></td><td class="center"><input type="checkbox" data-name="ant.no_reason_some"></td></tr>
+          <tr><td>A certain type of task/request is given</td><td class="center"><input type="checkbox" data-name="ant.task_yes"></td><td class="center"><input type="checkbox" data-name="ant.task_some"></td></tr>
+          <tr><td>An easy task/request is given</td><td class="center"><input type="checkbox" data-name="ant.easy_yes"></td><td class="center"><input type="checkbox" data-name="ant.easy_some"></td></tr>
+          <tr><td>A difficult task/request is given</td><td class="center"><input type="checkbox" data-name="ant.diff_yes"></td><td class="center"><input type="checkbox" data-name="ant.diff_some"></td></tr>
+          <tr><td>New or certain activities are presented</td><td class="center"><input type="checkbox" data-name="ant.new_yes"></td><td class="center"><input type="checkbox" data-name="ant.new_some"></td></tr>
+          <tr><td>A request is made during an activity</td><td class="center"><input type="checkbox" data-name="ant.req_yes"></td><td class="center"><input type="checkbox" data-name="ant.req_some"></td></tr>
+          <tr><td>Asked to start a task</td><td class="center"><input type="checkbox" data-name="ant.start_yes"></td><td class="center"><input type="checkbox" data-name="ant.start_some"></td></tr>
+          <tr><td>Asked to stop a task</td><td class="center"><input type="checkbox" data-name="ant.stop_yes"></td><td class="center"><input type="checkbox" data-name="ant.stop_some"></td></tr>
+          <tr><td>Routine is disrupted / transitions</td><td class="center"><input type="checkbox" data-name="ant.routine_yes"></td><td class="center"><input type="checkbox" data-name="ant.routine_some"></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Consequences & Reinforcement -->
+    <div id="conseq" class="section"></div>
+    <h2>Consequences & Reinforcement</h2>
+    <div class="grid">
+      <div class="field" style="grid-column: span 12"><label>What does your child likely obtain or avoid following the behavior?</label><textarea rows="2" data-name="conseq.function"></textarea></div>
+    </div>
+    <div style="border:1px solid var(--ring); border-radius:12px; padding:10px; background:#fff; margin-top:8px">
+      <table>
+        <thead><tr><th>Outcome</th><th class="center">Yes</th><th class="center">Sometimes</th><th>Details</th></tr></thead>
+        <tbody>
+          <tr><td>Attention from sibling</td><td class="center"><input type="checkbox" data-name="out.sib_yes"></td><td class="center"><input type="checkbox" data-name="out.sib_some"></td><td><input data-name="out.sib_details"></td></tr>
+          <tr><td>Attention from parent(s) – praise</td><td class="center"><input type="checkbox" data-name="out.praise_yes"></td><td class="center"><input type="checkbox" data-name="out.praise_some"></td><td><input data-name="out.praise_details"></td></tr>
+          <tr><td>Attention from parent(s) – reprimands/lectures</td><td class="center"><input type="checkbox" data-name="out.reprimand_yes"></td><td class="center"><input type="checkbox" data-name="out.reprimand_some"></td><td><input data-name="out.reprimand_details"></td></tr>
+          <tr><td>Time-out or removal</td><td class="center"><input type="checkbox" data-name="out.timeout_yes"></td><td class="center"><input type="checkbox" data-name="out.timeout_some"></td><td><input data-name="out.timeout_details"></td></tr>
+          <tr><td>Access to games/toys/food/money/activity</td><td class="center"><input type="checkbox" data-name="out.items_yes"></td><td class="center"><input type="checkbox" data-name="out.items_some"></td><td><input data-name="out.items_details"></td></tr>
+          <tr><td>Gets out of parent/clinician demands</td><td class="center"><input type="checkbox" data-name="out.demands_yes"></td><td class="center"><input type="checkbox" data-name="out.demands_some"></td><td><input data-name="out.demands_details"></td></tr>
+          <tr><td>Gets out of specific task/activity</td><td class="center"><input type="checkbox" data-name="out.task_yes"></td><td class="center"><input type="checkbox" data-name="out.task_some"></td><td><input data-name="out.task_details"></td></tr>
+        </tbody>
+      </table>
+      <div class="note" style="margin-top:6px">Also list typical consequences used at home and their effectiveness below.</div>
+      <div class="grid" style="margin-top:6px">
+        <div class="field" style="grid-column: span 6"><label>Positive/preventative strategies & effectiveness</label><textarea rows="2" data-name="conseq.positive"></textarea></div>
+        <div class="field" style="grid-column: span 6"><label>Consequence strategies & effectiveness</label><textarea rows="2" data-name="conseq.strategies"></textarea></div>
+      </div>
+    </div>
+
+    <!-- Daily routines (FACTS-style) -->
+    <div id="daily" class="section"></div>
+    <h2>Daily Routines (Home/Community/Clinic)</h2>
+    <div class="note">Rate the likelihood of problem behavior for each routine (1=Low, 6=High). Describe specific behavior and any current strategies.</div>
+    <div style="border:1px solid var(--ring); border-radius:12px; overflow:auto; background:#fff">
+      <table>
+        <thead><tr><th>Time / Routine</th><th>Activities & People Involved</th><th class="center">Likelihood (1–6)</th><th>Specific Problem Behavior</th><th>Current Intervention</th></tr></thead>
+        <tbody>
+          <tr><td><input data-name="rtn.row1.time" placeholder="Morning"></td><td><input data-name="rtn.row1.activity"></td><td class="center"><input type="number" min="1" max="6" step="1" data-name="rtn.row1.likelihood"></td><td><input data-name="rtn.row1.behavior"></td><td><input data-name="rtn.row1.intervention"></td></tr>
+          <tr><td><input data-name="rtn.row2.time" placeholder="Meals"></td><td><input data-name="rtn.row2.activity"></td><td class="center"><input type="number" min="1" max="6" step="1" data-name="rtn.row2.likelihood"></td><td><input data-name="rtn.row2.behavior"></td><td><input data-name="rtn.row2.intervention"></td></tr>
+          <tr><td><input data-name="rtn.row3.time" placeholder="Appointments/Clinic"></td><td><input data-name="rtn.row3.activity"></td><td class="center"><input type="number" min="1" max="6" step="1" data-name="rtn.row3.likelihood"></td><td><input data-name="rtn.row3.behavior"></td><td><input data-name="rtn.row3.intervention"></td></tr>
+          <tr><td><input data-name="rtn.row4.time" placeholder="Community/Outings"></td><td><input data-name="rtn.row4.activity"></td><td class="center"><input type="number" min="1" max="6" step="1" data-name="rtn.row4.likelihood"></td><td><input data-name="rtn.row4.behavior"></td><td><input data-name="rtn.row4.intervention"></td></tr>
+          <tr><td><input data-name="rtn.row5.time" placeholder="Evening/Bedtime"></td><td><input data-name="rtn.row5.activity"></td><td class="center"><input type="number" min="1" max="6" step="1" data-name="rtn.row5.likelihood"></td><td><input data-name="rtn.row5.behavior"></td><td><input data-name="rtn.row5.intervention"></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Sleep, Eating & Elimination -->
+    <div id="sleep" class="section"></div>
+    <h2>Sleep, Eating & Elimination</h2>
+    <div class="grid">
+      <div class="field" style="grid-column: span 6"><label>Sleep (falling/staying asleep, snoring, waking, electronics near bedtime)</label><textarea rows="2" data-name="health.sleep"></textarea></div>
+      <div class="field" style="grid-column: span 6"><label>Eating/feeding (picky eater, dietary restrictions, needs distraction)</label><textarea rows="2" data-name="health.eating"></textarea></div>
+      <div class="field" style="grid-column: span 12"><label>Elimination (toileting history, constipation, accidents)</label><textarea rows="2" data-name="health.elimination"></textarea></div>
+    </div>
+
+    <!-- Sensory -->
+    <div id="sensory" class="section"></div>
+    <h2>Sensory</h2>
+    <div class="grid">
+      <div class="field" style="grid-column: span 6"><label>Sensitivity to sound/light/touch/textures/foods</label><textarea rows="2" data-name="sensory.sensitivities"></textarea></div>
+      <div class="field" style="grid-column: span 6"><label>Other sensory notes</label><textarea rows="2" data-name="sensory.notes"></textarea></div>
+    </div>
+
+    <!-- Self-Care & Safety -->
+    <div id="selfcare" class="section"></div>
+    <h2>Self-Care & Safety</h2>
+    <div class="grid">
+      <div class="field" style="grid-column: span 4"><label>Dresses self</label><select data-name="adls.dress"><option></option><option>Independent</option><option>With some assistance</option><option>No</option></select></div>
+      <div class="field" style="grid-column: span 4"><label>Bathes self</label><select data-name="adls.bathe"><option></option><option>Independent</option><option>With some assistance</option><option>No</option></select></div>
+      <div class="field" style="grid-column: span 4"><label>Grooms self (teeth/hair)</label><select data-name="adls.groom"><option></option><option>Independent</option><option>With some assistance</option><option>No</option></select></div>
+      <div class="field" style="grid-column: span 4"><label>Cleans up after self</label><select data-name="adls.clean"><option></option><option>Independent</option><option>When asked</option><option>No</option></select></div>
+      <div class="field" style="grid-column: span 4"><label>Toilet trained (day)</label><select data-name="adls.toilet_day"><option></option><option>Independent</option><option>When taken</option><option>No</option></select></div>
+      <div class="field" style="grid-column: span 4"><label>Night-time diapers/pull-ups</label><select data-name="adls.night_diaper"><option></option><option>Yes</option><option>No</option></select></div>
+      <div class="field" style="grid-column: span 12"><label>Safety concerns at home</label><textarea rows="2" data-name="adls.safety"></textarea></div>
+      <div class="field" style="grid-column: span 12"><label>Self-care concerns (details)</label><textarea rows="2" data-name="adls.concerns"></textarea></div>
+    </div>
+
+    <!-- Communication & Imitation -->
+    <div id="comm" class="section"></div>
+    <h2>Communication & Imitation</h2>
+    <div class="grid">
+      <div class="field" style="grid-column: span 4"><label>Uses PECS / signs / AAC</label><select data-name="comm.system"><option></option><option>None</option><option>PECS</option><option>Signs</option><option>AAC device</option><option>Multiple</option></select></div>
+      <div class="field" style="grid-column: span 4"><label>Understands language</label><select data-name="comm.understand"><option></option><option>Not at all</option><option>A little</option><option>Strength</option></select></div>
+      <div class="field" style="grid-column: span 4"><label>Uses words in isolation</label><select data-name="comm.words"><option></option><option>Yes</option><option>No</option></select></div>
+
+      <div class="field" style="grid-column: span 4"><label>Identifies objects on request</label><select data-name="comm.id_objects"><option></option><option>Yes</option><option>No</option></select></div>
+      <div class="field" style="grid-column: span 4"><label>Identifies actions in pictures</label><select data-name="comm.id_actions"><option></option><option>Yes</option><option>No</option></select></div>
+      <div class="field" style="grid-column: span 4"><label>Understands descriptors (big/little, red/blue)</label><select data-name="comm.descriptors"><option></option><option>Not at all</option><option>A little</option><option>Strength</option></select></div>
+
+      <div class="field" style="grid-column: span 4"><label>Understands simple sentences</label><select data-name="comm.simple"><option></option><option>Yes</option><option>No</option></select></div>
+      <div class="field" style="grid-column: span 4"><label>Understands complex sentences</label><select data-name="comm.complex"><option></option><option>Yes</option><option>No</option></select></div>
+      <div class="field" style="grid-column: span 4"><label>Follows directions</label><select data-name="comm.follow"><option></option><option>1-step</option><option>2-step</option><option>3-step</option><option>No</option></select></div>
+
+      <div class="field" style="grid-column: span 4"><label>Imitates movements</label><select data-name="comm.imitate_mvmt"><option></option><option>Yes</option><option>No</option></select></div>
+      <div class="field" style="grid-column: span 4"><label>Imitates song motions</label><select data-name="comm.imitate_song"><option></option><option>Yes</option><option>No</option></select></div>
+      <div class="field" style="grid-column: span 4"><label>Imitates words when prompted</label><select data-name="comm.imitate_words"><option></option><option>Yes</option><option>No</option></select></div>
+
+      <div class="field" style="grid-column: span 4"><label>Repeats phrases from others/TV</label><select data-name="comm.repeats"><option></option><option>Yes</option><option>No</option></select></div>
+      <div class="field" style="grid-column: span 8"><label>If yes, examples</label><input data-name="comm.repeats_examples"></div>
+    </div>
+    <h3>Speech/Language usage (parent estimate)</h3>
+    <div style="border:1px solid var(--ring); border-radius:12px; padding:10px; background:#fff">
+      <table>
+        <thead><tr><th>Category</th><th class="center">Sometimes</th><th class="center">Always</th><th class="center">Never</th></tr></thead>
+        <tbody>
+          <tr><td>Nouns</td><td class="center"><input type="radio" name="sp_nouns" value="sometimes" data-name="speech.nouns"></td><td class="center"><input type="radio" name="sp_nouns" value="always" data-name="speech.nouns"></td><td class="center"><input type="radio" name="sp_nouns" value="never" data-name="speech.nouns"></td></tr>
+          <tr><td>Verbs</td><td class="center"><input type="radio" name="sp_verbs" value="sometimes" data-name="speech.verbs"></td><td class="center"><input type="radio" name="sp_verbs" value="always" data-name="speech.verbs"></td><td class="center"><input type="radio" name="sp_verbs" value="never" data-name="speech.verbs"></td></tr>
+          <tr><td>Adjectives</td><td class="center"><input type="radio" name="sp_adj" value="sometimes" data-name="speech.adj"></td><td class="center"><input type="radio" name="sp_adj" value="always" data-name="speech.adj"></td><td class="center"><input type="radio" name="sp_adj" value="never" data-name="speech.adj"></td></tr>
+          <tr><td>Prepositions</td><td class="center"><input type="radio" name="sp_pre" value="sometimes" data-name="speech.prep"></td><td class="center"><input type="radio" name="sp_pre" value="always" data-name="speech.prep"></td><td class="center"><input type="radio" name="sp_pre" value="never" data-name="speech.prep"></td></tr>
+          <tr><td>Pronouns</td><td class="center"><input type="radio" name="sp_pro" value="sometimes" data-name="speech.pron"></td><td class="center"><input type="radio" name="sp_pro" value="always" data-name="speech.pron"></td><td class="center"><input type="radio" name="sp_pro" value="never" data-name="speech.pron"></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- School (optional) -->
+    <div id="school" class="section"></div>
+    <h2>School (optional)</h2>
+    <div class="grid">
+      <div class="field" style="grid-column: span 6"><label>Current school & placement (if applicable)</label><input data-name="school.current"></div>
+      <div class="field" style="grid-column: span 6"><label>Teacher(s) / School Phone</label><input data-name="school.teachers"></div>
+      <div class="field" style="grid-column: span 12"><label>Concerns at school (attention, hyperactivity, learning, peer relations)</label><textarea rows="2" data-name="school.concerns"></textarea></div>
+    </div>
+    <h3>Supports & Evaluations</h3>
+    <div style="border:1px solid var(--ring); border-radius:12px; padding:10px; background:#fff">
+      <label><input type="checkbox" data-name="school.504"> 504 Plan</label>
+      <label><input type="checkbox" data-name="school.bip"> Behavior Intervention Plan</label>
+      <label><input type="checkbox" data-name="school.iep"> IEP</label>
+      <label><input type="checkbox" data-name="school.ot"> OT Eval</label>
+      <label><input type="checkbox" data-name="school.pt"> PT Eval</label>
+      <label><input type="checkbox" data-name="school.psych"> Psychological Eval</label>
+      <label><input type="checkbox" data-name="school.special"> Special Eval</label>
+      <label><input type="checkbox" data-name="school.at"> Assistive Tech Eval</label>
+      <div class="grid" style="margin-top:8px">
+        <div class="field" style="grid-column: span 4"><label>Vineland-3 (date)</label><input data-name="school.vineland3"></div>
+        <div class="field" style="grid-column: span 4"><label>SRS-2 (date)</label><input data-name="school.srs2"></div>
+        <div class="field" style="grid-column: span 4"><label>ADOS (date)</label><input data-name="school.ados"></div>
+      </div>
+    </div>
+
+    <!-- Authorized Pick-Up -->
+    <div id="pickup" class="section"></div>
+    <h2>Authorized Pick-Up</h2>
+    <div class="note">People authorized to pick up the child from the clinic. Adults 18+ with photo ID.</div>
+    <div style="border:1px solid var(--ring); border-radius:12px; overflow:auto; background:#fff">
+      <table>
+        <thead><tr><th>Name</th><th>Relationship</th><th>Phone</th></tr></thead>
+        <tbody>
+          <tr><td><input data-name="pickup.row1.name"></td><td><input data-name="pickup.row1.rel"></td><td><input data-name="pickup.row1.phone"></td></tr>
+          <tr><td><input data-name="pickup.row2.name"></td><td><input data-name="pickup.row2.rel"></td><td><input data-name="pickup.row2.phone"></td></tr>
+          <tr><td><input data-name="pickup.row3.name"></td><td><input data-name="pickup.row3.rel"></td><td><input data-name="pickup.row3.phone"></td></tr>
+          <tr><td><input data-name="pickup.row4.name"></td><td><input data-name="pickup.row4.rel"></td><td><input data-name="pickup.row4.phone"></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Clinic Acknowledgments & Consents -->
+    <div id="ack" class="section"></div>
+    <h2>Clinic Acknowledgments & Consents</h2>
+    <div class="note">Summaries; attach full policy/consent text separately in SuiteDash if needed.</div>
+    <div style="border:1px solid var(--ring); border-radius:12px; padding:10px; background:#fff">
+      <label><input type="checkbox" data-name="ack.attendance"> Attendance policy acknowledged</label><br/>
+      <label><input type="checkbox" data-name="ack.illness"> Illness policy acknowledged</label><br/>
+      <label><input type="checkbox" data-name="ack.payment"> Payment policy acknowledged</label><br/>
+      <label><input type="checkbox" data-name="ack.presence"> Parent presence / contact expectations</label><br/>
+      <label><input type="checkbox" data-name="ack.consent_treat"> Consent to treatment</label><br/>
+      <label><input type="checkbox" data-name="ack.consent_release"> Consent to release/obtain information (ROI)</label><br/>
+      <label><input type="checkbox" data-name="ack.hipaa"> HIPAA Notice of Privacy Practices received</label>
+      <div class="grid" style="margin-top:8px">
+        <div class="field" style="grid-column: span 6"><label>Parent/Guardian Name</label><input data-name="ack.parent_name"></div>
+        <div class="field" style="grid-column: span 3"><label>Signature (type full name)</label><input data-name="ack.signature"></div>
+        <div class="field" style="grid-column: span 3"><label>Date</label><input type="date" data-name="ack.date"></div>
+      </div>
+    </div>
+
+    <!-- Goals -->
+    <div id="goals" class="section"></div>
+    <h2>Goals</h2>
+    <div class="grid">
+      <div class="field" style="grid-column: span 12"><label>Family goals for treatment (top 3–5)</label><textarea rows="3" data-name="goals.family"></textarea></div>
+      <div class="field" style="grid-column: span 12"><label>Child’s goals (if applicable)</label><textarea rows="2" data-name="goals.child"></textarea></div>
+      <div class="field" style="grid-column: span 12"><label>Anything else you'd like us to know</label><textarea rows="2" data-name="goals.other"></textarea></div>
+    </div>
+
+    <div class="btnbar">
+      <button class="btn" id="resetBottom">Reset</button>
+      <button class="btn" id="csvBottom">Export CSV</button>
+      <button class="btn" id="jsonBottom">Export JSON</button>
+      <button class="btn primary" id="printBottom">Print / Save PDF</button>
+      <span class="badge">Pre-rendered HTML – JS optional</span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  function resetAll(){
+    document.querySelectorAll('input[type=text], input[type=number], input[type=date], input[type=time]').forEach(i=> i.value='');
+    document.querySelectorAll('textarea').forEach(i=> i.value='');
+    document.querySelectorAll('input[type=checkbox], input[type=radio]').forEach(i=> i.checked=false);
+    document.querySelectorAll('select').forEach(s=> s.selectedIndex=0);
+  }
+  function collect(){
+    const data = {};
+    document.querySelectorAll('[data-name]').forEach(el=>{
+      const path = el.getAttribute('data-name').split('.');
+      let ref = data;
+      for(let i=0;i<path.length-1;i++){ if(!(path[i] in ref)) ref[path[i]] = {}; ref = ref[path[i]]; }
+      let val = null;
+      if(el.tagName==='TEXTAREA' || el.tagName==='INPUT'){
+        if(el.type==='checkbox') val = el.checked;
+        else if(el.type==='radio'){ if(el.checked) val = el.value; }
+        else val = el.value;
+      } else if(el.tagName==='SELECT') val = el.value;
+      if(val !== null) ref[path[path.length-1]] = val;
+    });
+    return data;
+  }
+  function flatten(obj,prefix=''){
+    const rows=[];
+    for(const [k,v] of Object.entries(obj)){
+      const key = prefix? prefix + '.' + k : k;
+      if(v && typeof v === 'object' && !Array.isArray(v)) rows.push(...flatten(v,key));
+      else rows.push([key, Array.isArray(v)? v.join('; '):(v ?? '')]);
+    }
+    return rows;
+  }
+  function dl(name,text){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'})); a.download=name; a.click(); }
+  document.getElementById('resetTop')?.addEventListener('click', resetAll);
+  document.getElementById('resetBottom')?.addEventListener('click', resetAll);
+  document.getElementById('printTop')?.addEventListener('click', ()=>window.print());
+  document.getElementById('printBottom')?.addEventListener('click', ()=>window.print());
+  document.getElementById('jsonTop')?.addEventListener('click', ()=>{ const d=collect(); dl('Parent_Questionnaire_Clinic_v3.json', JSON.stringify(d,null,2)); });
+  document.getElementById('jsonBottom')?.addEventListener('click', ()=>{ const d=collect(); dl('Parent_Questionnaire_Clinic_v3.json', JSON.stringify(d,null,2)); });
+  document.getElementById('csvTop')?.addEventListener('click', ()=>{ const d=collect(); const rows=[['Field','Value']].concat(flatten(d)); const csv=rows.map(r=>r.map(v=> '\"'+String(v).replace(/\"/g,'\"\"')+'\"').join(',')).join('\n'); dl('Parent_Questionnaire_Clinic_v3.csv', csv); });
+  document.getElementById('csvBottom')?.addEventListener('click', ()=>{ const d=collect(); const rows=[['Field','Value']].concat(flatten(d)); const csv=rows.map(r=>r.map(v=> '\"'+String(v).replace(/\"/g,'\"\"')+'\"').join(',')).join('\n'); dl('Parent_Questionnaire_Clinic_v3.csv', csv); });
+})();
+</script>
+</body>
+</html>
